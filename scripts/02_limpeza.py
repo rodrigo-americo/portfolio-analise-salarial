@@ -1,42 +1,71 @@
 """
-Limpeza dos dados brutos: trata valores ausentes, remove outliers e
-registros invalidos, e salva a base tratada para a analise.
+Limpeza dos dados brutos baixados da API do IBGE (SIDRA): trata valores
+ausentes/sigilosos, remove a categoria agregada "Total" (mantida apenas para
+conferencia) e organiza regioes/categorias em uma ordem estavel para os
+graficos.
 """
-import pandas as pd
 import numpy as np
+import pandas as pd
 
-df = pd.read_csv("dados/rendimento_bruto.csv")
-n_inicial = len(df)
+ORDEM_REGIAO = ["Brasil", "Norte", "Nordeste", "Centro-Oeste", "Sul", "Sudeste"]
+ORDEM_IDADE = ["14 a 17 anos", "18 a 24 anos", "25 a 39 anos", "40 a 59 anos", "60 anos ou mais"]
+ORDEM_ESCOLARIDADE = [
+    "Sem instrução e menos de 1 ano de estudo",
+    "Ensino fundamental incompleto ou equivalente",
+    "Ensino fundamental completo ou equivalente",
+    "Ensino médio incompleto ou equivalente",
+    "Ensino médio completo ou equivalente",
+    "Ensino superior incompleto ou equivalente",
+    "Ensino superior completo ou equivalente",
+    "Não determinado",
+]
 
-# 1) remover linhas sem rendimento ou idade (nao ha nesta base, mas o check
-#    fica aqui pois em dados reais do IBGE isso e comum)
-df = df.dropna(subset=["rendimento_mensal", "idade", "sexo", "regiao"])
 
-# 2) escolaridade ausente vira categoria explicita "Nao informado" em vez de
-#    descartar a linha (perderiamos sinal de renda/regiao/idade a toa)
-df["escolaridade"] = df["escolaridade"].fillna("Nao informado")
+def limpar_valor(serie):
+    # a API do IBGE usa "..." (nao se aplica) e "-" (dado sigiloso/inexistente)
+    # para celulas sem numero
+    return pd.to_numeric(serie.replace({"...": np.nan, "-": np.nan, "X": np.nan}))
 
-# 3) remover outliers de rendimento via IQR por grupo (regiao) -- mais robusto
-#    que um corte global, pois o patamar de renda varia muito por regiao
-def remove_outliers_iqr(grupo, coluna):
-    q1, q3 = grupo[coluna].quantile([0.25, 0.75])
-    iqr = q3 - q1
-    limite_sup = q3 + 3 * iqr  # 3*IQR (mais permissivo que o 1.5 padrao,
-    limite_inf = max(q1 - 3 * iqr, 0)  # para nao cortar a cauda normal de renda)
-    return grupo[(grupo[coluna] >= limite_inf) & (grupo[coluna] <= limite_sup)]
 
-df = pd.concat(
-    [remove_outliers_iqr(grupo, "rendimento_mensal") for _, grupo in df.groupby("regiao")],
-    ignore_index=True,
-)
+def main():
+    df = pd.read_csv("dados/rendimento_atual_bruto.csv", dtype=str)
+    n_inicial = len(df)
 
-# 4) sanity checks
-df = df[(df["idade"] >= 14) & (df["idade"] <= 100)]
-df = df[df["rendimento_mensal"] > 0]
+    df["rendimento_medio"] = limpar_valor(df["rendimento_medio"])
+    df = df.dropna(subset=["rendimento_medio"])
 
-n_final = len(df)
-print(f"Registros: {n_inicial} -> {n_final} ({n_inicial - n_final} removidos, "
-      f"{(n_inicial - n_final) / n_inicial:.2%})")
+    # a categoria "Total" de cada dimensao e o proprio agregado (ja coberto
+    # pela analise geral por regiao) -- removida para nao duplicar nos graficos
+    # de "rendimento por categoria dentro da dimensao"
+    df = df[df["categoria"] != "Total"].copy()
 
-df.to_csv("dados/rendimento_limpo.csv", index=False)
-print("Salvo em dados/rendimento_limpo.csv")
+    df["regiao"] = pd.Categorical(df["regiao"], categories=ORDEM_REGIAO, ordered=True)
+
+    ordem_por_dimensao = {
+        "idade": ORDEM_IDADE,
+        "escolaridade": ORDEM_ESCOLARIDADE,
+    }
+    for dimensao, ordem in ordem_por_dimensao.items():
+        mask = df["dimensao"] == dimensao
+        df.loc[mask, "categoria"] = pd.Categorical(
+            df.loc[mask, "categoria"], categories=ordem, ordered=True
+        )
+
+    n_final = len(df)
+    print(f"Registros: {n_inicial} -> {n_final} ({n_inicial - n_final} removidos: "
+          f"linhas sigilosas/sem dado ou categoria 'Total')")
+
+    df.to_csv("dados/rendimento_limpo.csv", index=False)
+    print("Salvo em dados/rendimento_limpo.csv")
+
+    tendencia = pd.read_csv("dados/tendencia_sexo_bruto.csv", dtype=str)
+    tendencia["rendimento_medio"] = limpar_valor(tendencia["rendimento_medio"])
+    tendencia = tendencia.dropna(subset=["rendimento_medio"])
+    tendencia = tendencia[tendencia["categoria"] != "Total"]
+    tendencia = tendencia.sort_values("trimestre_codigo")
+    tendencia.to_csv("dados/tendencia_sexo_limpa.csv", index=False)
+    print(f"Salvo em dados/tendencia_sexo_limpa.csv ({len(tendencia)} registros)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,109 @@
+dimensao,regiao,trimestre_codigo,trimestre,categoria,rendimento_medio
+sexo,Brasil,202603,3º trimestre 2026,Total,3790
+sexo,Brasil,202603,3º trimestre 2026,Homens,4160
+sexo,Brasil,202603,3º trimestre 2026,Mulheres,3302
+sexo,Norte,202603,3º trimestre 2026,Total,2900
+sexo,Norte,202603,3º trimestre 2026,Homens,3051
+sexo,Norte,202603,3º trimestre 2026,Mulheres,2669
+sexo,Nordeste,202603,3º trimestre 2026,Total,2714
+sexo,Nordeste,202603,3º trimestre 2026,Homens,2847
+sexo,Nordeste,202603,3º trimestre 2026,Mulheres,2526
+sexo,Sudeste,202603,3º trimestre 2026,Total,4188
+sexo,Sudeste,202603,3º trimestre 2026,Homens,4695
+sexo,Sudeste,202603,3º trimestre 2026,Mulheres,3544
+sexo,Sul,202603,3º trimestre 2026,Total,4299
+sexo,Sul,202603,3º trimestre 2026,Homens,4805
+sexo,Sul,202603,3º trimestre 2026,Mulheres,3672
+sexo,Centro-Oeste,202603,3º trimestre 2026,Total,4396
+sexo,Centro-Oeste,202603,3º trimestre 2026,Homens,4867
+sexo,Centro-Oeste,202603,3º trimestre 2026,Mulheres,3773
+idade,Brasil,202603,3º trimestre 2026,Total,3790
+idade,Brasil,202603,3º trimestre 2026,14 a 17 anos,1051
+idade,Brasil,202603,3º trimestre 2026,18 a 24 anos,2122
+idade,Brasil,202603,3º trimestre 2026,25 a 39 anos,3728
+idade,Brasil,202603,3º trimestre 2026,40 a 59 anos,4341
+idade,Brasil,202603,3º trimestre 2026,60 anos ou mais,4202
+idade,Norte,202603,3º trimestre 2026,Total,2900
+idade,Norte,202603,3º trimestre 2026,14 a 17 anos,975
+idade,Norte,202603,3º trimestre 2026,18 a 24 anos,1771
+idade,Norte,202603,3º trimestre 2026,25 a 39 anos,2812
+idade,Norte,202603,3º trimestre 2026,40 a 59 anos,3380
+idade,Norte,202603,3º trimestre 2026,60 anos ou mais,3185
+idade,Nordeste,202603,3º trimestre 2026,Total,2714
+idade,Nordeste,202603,3º trimestre 2026,14 a 17 anos,741
+idade,Nordeste,202603,3º trimestre 2026,18 a 24 anos,1562
+idade,Nordeste,202603,3º trimestre 2026,25 a 39 anos,2683
+idade,Nordeste,202603,3º trimestre 2026,40 a 59 anos,3034
+idade,Nordeste,202603,3º trimestre 2026,60 anos ou mais,3226
+idade,Sudeste,202603,3º trimestre 2026,Total,4188
+idade,Sudeste,202603,3º trimestre 2026,14 a 17 anos,1097
+idade,Sudeste,202603,3º trimestre 2026,18 a 24 anos,2257
+idade,Sudeste,202603,3º trimestre 2026,25 a 39 anos,4110
+idade,Sudeste,202603,3º trimestre 2026,40 a 59 anos,4797
+idade,Sudeste,202603,3º trimestre 2026,60 anos ou mais,4564
+idade,Sul,202603,3º trimestre 2026,Total,4299
+idade,Sul,202603,3º trimestre 2026,14 a 17 anos,1198
+idade,Sul,202603,3º trimestre 2026,18 a 24 anos,2575
+idade,Sul,202603,3º trimestre 2026,25 a 39 anos,4309
+idade,Sul,202603,3º trimestre 2026,40 a 59 anos,4937
+idade,Sul,202603,3º trimestre 2026,60 anos ou mais,4423
+idade,Centro-Oeste,202603,3º trimestre 2026,Total,4396
+idade,Centro-Oeste,202603,3º trimestre 2026,14 a 17 anos,1147
+idade,Centro-Oeste,202603,3º trimestre 2026,18 a 24 anos,2377
+idade,Centro-Oeste,202603,3º trimestre 2026,25 a 39 anos,4332
+idade,Centro-Oeste,202603,3º trimestre 2026,40 a 59 anos,5158
+idade,Centro-Oeste,202603,3º trimestre 2026,60 anos ou mais,4922
+escolaridade,Brasil,202603,3º trimestre 2026,Total,3790
+escolaridade,Brasil,202603,3º trimestre 2026,Sem instrução e menos de 1 ano de estudo,1724
+escolaridade,Brasil,202603,3º trimestre 2026,Ensino fundamental incompleto ou equivalente,2074
+escolaridade,Brasil,202603,3º trimestre 2026,Ensino fundamental completo ou equivalente,2375
+escolaridade,Brasil,202603,3º trimestre 2026,Ensino médio incompleto ou equivalente,2192
+escolaridade,Brasil,202603,3º trimestre 2026,Ensino médio completo ou equivalente,2782
+escolaridade,Brasil,202603,3º trimestre 2026,Ensino superior incompleto ou equivalente,3391
+escolaridade,Brasil,202603,3º trimestre 2026,Ensino superior completo ou equivalente,7342
+escolaridade,Brasil,202603,3º trimestre 2026,Não determinado,-
+escolaridade,Norte,202603,3º trimestre 2026,Total,2900
+escolaridade,Norte,202603,3º trimestre 2026,Sem instrução e menos de 1 ano de estudo,1472
+escolaridade,Norte,202603,3º trimestre 2026,Ensino fundamental incompleto ou equivalente,1811
+escolaridade,Norte,202603,3º trimestre 2026,Ensino fundamental completo ou equivalente,1834
+escolaridade,Norte,202603,3º trimestre 2026,Ensino médio incompleto ou equivalente,1829
+escolaridade,Norte,202603,3º trimestre 2026,Ensino médio completo ou equivalente,2326
+escolaridade,Norte,202603,3º trimestre 2026,Ensino superior incompleto ou equivalente,2851
+escolaridade,Norte,202603,3º trimestre 2026,Ensino superior completo ou equivalente,5934
+escolaridade,Norte,202603,3º trimestre 2026,Não determinado,-
+escolaridade,Nordeste,202603,3º trimestre 2026,Total,2714
+escolaridade,Nordeste,202603,3º trimestre 2026,Sem instrução e menos de 1 ano de estudo,1131
+escolaridade,Nordeste,202603,3º trimestre 2026,Ensino fundamental incompleto ou equivalente,1396
+escolaridade,Nordeste,202603,3º trimestre 2026,Ensino fundamental completo ou equivalente,1585
+escolaridade,Nordeste,202603,3º trimestre 2026,Ensino médio incompleto ou equivalente,1596
+escolaridade,Nordeste,202603,3º trimestre 2026,Ensino médio completo ou equivalente,2071
+escolaridade,Nordeste,202603,3º trimestre 2026,Ensino superior incompleto ou equivalente,2673
+escolaridade,Nordeste,202603,3º trimestre 2026,Ensino superior completo ou equivalente,6121
+escolaridade,Nordeste,202603,3º trimestre 2026,Não determinado,-
+escolaridade,Sudeste,202603,3º trimestre 2026,Total,4188
+escolaridade,Sudeste,202603,3º trimestre 2026,Sem instrução e menos de 1 ano de estudo,2567
+escolaridade,Sudeste,202603,3º trimestre 2026,Ensino fundamental incompleto ou equivalente,2324
+escolaridade,Sudeste,202603,3º trimestre 2026,Ensino fundamental completo ou equivalente,2568
+escolaridade,Sudeste,202603,3º trimestre 2026,Ensino médio incompleto ou equivalente,2309
+escolaridade,Sudeste,202603,3º trimestre 2026,Ensino médio completo ou equivalente,2964
+escolaridade,Sudeste,202603,3º trimestre 2026,Ensino superior incompleto ou equivalente,3631
+escolaridade,Sudeste,202603,3º trimestre 2026,Ensino superior completo ou equivalente,7722
+escolaridade,Sudeste,202603,3º trimestre 2026,Não determinado,-
+escolaridade,Sul,202603,3º trimestre 2026,Total,4299
+escolaridade,Sul,202603,3º trimestre 2026,Sem instrução e menos de 1 ano de estudo,2259
+escolaridade,Sul,202603,3º trimestre 2026,Ensino fundamental incompleto ou equivalente,2653
+escolaridade,Sul,202603,3º trimestre 2026,Ensino fundamental completo ou equivalente,2837
+escolaridade,Sul,202603,3º trimestre 2026,Ensino médio incompleto ou equivalente,2702
+escolaridade,Sul,202603,3º trimestre 2026,Ensino médio completo ou equivalente,3326
+escolaridade,Sul,202603,3º trimestre 2026,Ensino superior incompleto ou equivalente,3739
+escolaridade,Sul,202603,3º trimestre 2026,Ensino superior completo ou equivalente,7598
+escolaridade,Sul,202603,3º trimestre 2026,Não determinado,-
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Total,4396
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Sem instrução e menos de 1 ano de estudo,2218
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Ensino fundamental incompleto ou equivalente,2601
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Ensino fundamental completo ou equivalente,2790
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Ensino médio incompleto ou equivalente,2452
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Ensino médio completo ou equivalente,3153
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Ensino superior incompleto ou equivalente,3475
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Ensino superior completo ou equivalente,8195
+escolaridade,Centro-Oeste,202603,3º trimestre 2026,Não determinado,-
